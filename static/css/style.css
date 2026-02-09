@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root{
+  --bg: #0F172A;
+  --panel: rgba(30,41,59,0.45);
+  --muted: #94A3B8;
+  --text: #F8FAFC;
+  --accent: #0ea5e9;
+  --radius: 14px;
+  --glass-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+/* Scrollbar */
+body::-webkit-scrollbar{width:10px}
+body::-webkit-scrollbar-track{background:var(--bg)}
+body::-webkit-scrollbar-thumb{background:rgba(30,41,59,0.5);border-radius:10px}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-size:16px;
+  color:var(--text);
+  background:linear-gradient(180deg,var(--bg), #071128 80%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+h1,h2,h3,p{margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+
+/* Layout helpers */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.center{display:flex;justify-content:center;align-items:center}
+
+/* Header */
+.header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+.header img{display:block}
+.header .logo{display:flex;align-items:center;gap:8px}
+.main-list{display:flex;gap:18px;align-items:center}
+.logout-link{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:transparent;color:var(--muted);font-weight:500;transition:all .15s ease}
+.logout-link img{filter:invert(1) opacity(.9)}
+.logout-link:hover{background:rgba(255,255,255,0.02);color:var(--text);transform:translateY(-2px)}
+
+.main__title{font-size:2.4rem;text-align:center;margin:48px 0 28px;font-weight:700}
+.main__subtitle{color:var(--muted);margin-bottom:28px;text-align:center}
+
+/* Cards grid */
+.cards-list{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:10px 0}
+.card{
+  width:320px;min-height:420px;background:var(--panel);border-radius:var(--radius);
+  box-shadow:var(--glass-shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(0,0,0,0.6)}
+.card__link{display:flex;flex-direction:column;align-items:stretch;height:100%}
+.card__img{padding:18px 28px;display:flex;justify-content:center}
+.card__img img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px}
+.card__text{border-top:2px solid rgba(14,165,233,0.08);padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card__title{font-size:1.15rem;font-weight:600;text-align:center}
+.card__subtitle{font-size:0.95rem;color:var(--muted);text-align:center}
+
+.card--creat{background:linear-gradient(135deg, rgba(14,165,233,0.08), rgba(14,165,233,0.02));display:flex;align-items:center;justify-content:center}
+.creat__link{width:100%;height:100%;background:url(../img/plus.svg) center/140px no-repeat}
+
+/* Forms and panels */
+.creat-form{display:flex;justify-content:center;align-items:center;margin:36px 0}
+.form__card{width:100%;max-width:680px;background:var(--panel);padding:22px;border-radius:var(--radius);box-shadow:var(--glass-shadow);display:flex;flex-direction:column;gap:18px}
+.form__inputs{display:flex;flex-direction:column;gap:12px}
+.form__inputs label{display:block;color:var(--muted);font-size:0.9rem}
+.form__input,.form__text{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:var(--text);outline:none;width:100%;resize:vertical}
+.form__input::placeholder,.form__text::placeholder{color:rgba(148,163,184,0.6)}
+.form__input:focus,.form__text:focus{box-shadow:0 0 0 4px rgba(14,165,233,0.08);border-color:var(--accent)}
+.form__button{align-self:center;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:12px 20px;border-radius:10px;cursor:pointer;transition:all .18s ease}
+.form__button:hover{background:var(--accent);color:var(--text);transform:translateY(-3px)}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+.btn--primary{background:var(--accent);color:var(--text);border-color:var(--accent)}
+.btn--ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+
+/* Main blocks */
+.main{padding:24px 0}
+.main__block{background:var(--panel);padding:28px;border-radius:var(--radius);box-shadow:var(--glass-shadow);display:flex;flex-direction:column;gap:18px}
+.main__text{line-height:1.6;color:var(--muted)}
+
+.main__link{display:inline-block;border:1px solid var(--accent);background:transparent;padding:10px 18px;border-radius:10px;color:var(--accent);transition:all .18s ease}
+.main__link:hover{background:var(--accent);color:var(--text);transform:translateY(-3px)}
+
+/* Login */
+.main-login{display:flex;justify-content:center;padding:30px 0}
+.login{width:100%;max-width:420px;padding:30px;display:flex;flex-direction:column;gap:14px;background:var(--panel);border-radius:var(--radius);box-shadow:var(--glass-shadow)}
+.login label{color:var(--muted)}
+.reg__link{display:block;text-align:center;padding:10px 0;color:var(--muted)}
+.login__link:hover{color:var(--accent)}
+.error{font-size:0.85rem;color:#ffb4b4}
+
+/* Utilities */
+.muted{color:var(--muted)}
+.caps{text-transform:uppercase;letter-spacing:1px}
+
+/* Responsive */
+@media (max-width:900px){
+  .card{width:46%}
+  .form__card{padding:18px}
+}
+@media (max-width:640px){
+  .card{width:100%}
+  .main__title{font-size:1.6rem;margin:28px 0}
+  .header{padding:12px 0}
+  .form__card{width:100%;padding:16px}
+  .login{padding:20px}
+}
+
+/* Flash messages */
+.flashes{position:fixed;top:82px;right:20px;display:flex;flex-direction:column;gap:10px;z-index:1200}
+.flash{padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,0.4);min-width:220px}
+.flash-success{border-left:4px solid #10B981;background:linear-gradient(90deg,rgba(16,185,129,0.06),transparent)}
+.flash-error{border-left:4px solid #EF4444;background:linear-gradient(90deg,rgba(239,68,68,0.06),transparent)}
+
+/* Small accessibility tweak for focus outlines */
+:focus{outline:2px solid rgba(14,165,233,0.14);outline-offset:3px}
